@@ -306,23 +306,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/routes/{route_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get Route */
-    get: operations["get_route_routes__route_id__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   "/check-ins": {
     parameters: {
       query?: never;
@@ -991,8 +974,7 @@ export interface paths {
     /** List Service Points */
     get: operations["list_service_points_service_points_get"];
     put?: never;
-    /** Create Service Point */
-    post: operations["create_service_point_service_points_post"];
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -1332,26 +1314,6 @@ export interface paths {
      *     Server-Sent Events whenever its meaningful content changes (spec §2 Ruling 4, §4).
      */
     get: operations["stream_board_monitoring_stream_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/alerts": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Get Alerts
-     * @description RF41 — the dashboard's alert list, optionally filtered by `status` and/or `route_id`.
-     */
-    get: operations["get_alerts_alerts_get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -2814,6 +2776,8 @@ export interface components {
        * Format: uuid
        */
       contractor_company_id: string;
+      /** Contractor Company Name */
+      contractor_company_name: string;
     };
     /** NoticeOut */
     NoticeOut: {
@@ -3244,23 +3208,6 @@ export interface components {
      * @enum {string}
      */
     RouteStopStatus: "PENDING" | "IN_PROGRESS" | "DONE" | "RELEASED";
-    /** ServicePointCreateRequest */
-    ServicePointCreateRequest: {
-      /**
-       * Floor Id
-       * Format: uuid
-       */
-      floor_id: string;
-      /** Name */
-      name: string;
-      /** Description */
-      description: string;
-      /**
-       * Service Type Id
-       * Format: uuid
-       */
-      service_type_id: string;
-    };
     /** ServicePointOut */
     ServicePointOut: {
       /**
@@ -4008,37 +3955,6 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["AllocationOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  get_route_routes__route_id__get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        route_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RouteOut"];
         };
       };
       /** @description Validation Error */
@@ -5561,39 +5477,6 @@ export interface operations {
       };
     };
   };
-  create_service_point_service_points_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ServicePointCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ServicePointOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
   delete_service_point_service_points__point_id__delete: {
     parameters: {
       query?: never;
@@ -6170,38 +6053,6 @@ export interface operations {
         };
         content: {
           "application/json": unknown;
-        };
-      };
-    };
-  };
-  get_alerts_alerts_get: {
-    parameters: {
-      query?: {
-        status?: components["schemas"]["AlertStatus"] | null;
-        route_id?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AlertOut"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };
