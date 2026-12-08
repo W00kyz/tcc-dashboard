@@ -1103,7 +1103,8 @@ export interface paths {
      * @description RF16-RF17 — the field worker signals they cannot execute this stop (scope=STOP) or the
      *     rest of the route (scope=ROUTE_REMAINDER); what it covers goes back to the pool and the
      *     managers are alerted and notified. The report, and the released stops' `release_reason`,
-     *     are the record — no audit-trail entry is appended here.
+     *     are the record — no audit-trail entry is appended here. A re-send with the same
+     *     `idempotency_key` answers 201 with the first report and changes nothing.
      */
     post: operations["report_impediment_routes__route_id__impediments_post"];
     delete?: never;
@@ -2646,6 +2647,8 @@ export interface components {
        * Format: date-time
        */
       reported_at: string;
+      /** Idempotency Key */
+      idempotency_key?: string | null;
     };
     /**
      * ImpedimentScope
@@ -3469,6 +3472,8 @@ export interface components {
       reported_at: string;
       /** Accuracy M */
       accuracy_m?: number | null;
+      /** Client Clock Offset Seconds */
+      client_clock_offset_seconds?: number | null;
     };
     /** WorkerPositionOut */
     WorkerPositionOut: {
